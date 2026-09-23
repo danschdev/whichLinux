@@ -1,9 +1,9 @@
 import en from "./locales/en.json";
 
-export type Locale = "en" | "pl";
+export type Locale = "en" | "pl" | "de";
 
-export const LOCALES: readonly Locale[] = ["en", "pl"] as const;
-export const LOCALE_NAMES: Record<Locale, string> = { en: "English", pl: "Polski" };
+export const LOCALES: readonly Locale[] = ["en", "pl", "de"] as const;
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", pl: "Polski", de: "Deutsch" };
 
 type Dictionary = Record<string, string>;
 
@@ -15,6 +15,7 @@ type Dictionary = Record<string, string>;
 const loaders: Record<Locale, () => Promise<{ default: Dictionary }>> = {
   en: () => Promise.resolve({ default: en as Dictionary }),
   pl: () => import("./locales/pl.json"),
+  de: () => import("./locales/de.json"),
 };
 
 const STORAGE_KEY = "which-linux:locale";
